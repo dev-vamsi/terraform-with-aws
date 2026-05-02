@@ -28,3 +28,21 @@ resource "aws_iam_user_policy_attachment" "attach-avengers-policy" {
   user       = aws_iam_user.captain-america.name
   policy_arn = aws_iam_policy.avengers-policy.arn
 }
+
+# Generate access keys for the IAM user
+resource "aws_iam_access_key" "captain_key" {
+  user = aws_iam_user.captain-america.name
+}
+
+# Outputs (sensitive) for the created keys
+output "captain_access_key_id" {
+  description = "Access‑key ID for captain‑america"
+  value       = aws_iam_access_key.captain_key.id
+  sensitive   = true
+}
+
+output "captain_secret_access_key" {
+  description = "Secret access key for captain‑america"
+  value       = aws_iam_access_key.captain_key.secret
+  sensitive   = true
+}
